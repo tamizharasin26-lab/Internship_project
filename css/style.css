@@ -1,0 +1,1016 @@
+/* Import Modern Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #070b13;
+    --bg-card: rgba(17, 25, 40, 0.75);
+    --bg-card-hover: rgba(27, 38, 59, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.075);
+    
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --secondary: #06b6d4;
+    --secondary-glow: rgba(6, 182, 212, 0.4);
+    
+    --vacant: #10b981;
+    --vacant-glow: rgba(16, 185, 129, 0.5);
+    --occupied: #ef4444;
+    --occupied-glow: rgba(239, 68, 68, 0.5);
+    --reserved: #f59e0b;
+    --reserved-glow: rgba(245, 158, 11, 0.5);
+    
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --text-dark: #475569;
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset & Scrollbar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(circle at 50% 0%, #151e33 0%, var(--bg-dark) 70%);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+}
+
+/* Common Layout Elements */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Navigation Menu */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(10, 15, 30, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #a5b4fc, #818cf8, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Premium Button Component */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+    color: white;
+    box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--primary-glow);
+    filter: brightness(1.1);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--vacant) 0%, #059669 100%);
+    color: white;
+    box-shadow: 0 4px 14px var(--vacant-glow);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--vacant-glow);
+    filter: brightness(1.1);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Stat Widgets */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.stat-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.stat-icon.primary {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.stat-icon.secondary {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--secondary);
+    border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.stat-icon.success {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--vacant);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.stat-icon.warning {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--reserved);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+/* ======================================================== */
+/* 1. Landing Page Architecture Styles                      */
+/* ======================================================== */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 4rem;
+}
+
+@media (max-width: 968px) {
+    .hero-section {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 40%, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+}
+
+.hero-tag {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--secondary);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+
+.hero-desc {
+    font-size: 1.125rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+    filter: blur(20px);
+    z-index: -1;
+    animation: pulseGlow 6s infinite ease-in-out;
+}
+
+/* Flowchart Diagram Styling */
+.flowchart-diagram {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    position: relative;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+.flowchart-step {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.3);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    position: relative;
+}
+
+.flowchart-step-number {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flowchart-step i {
+    font-size: 2rem;
+    color: var(--secondary);
+    margin-bottom: 0.75rem;
+}
+
+.flowchart-step h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.flowchart-step p {
+    font-size: 0.825rem;
+    color: var(--text-muted);
+}
+
+/* ======================================================== */
+/* 2. Admin/Owner Dashboard Specifics                       */
+/* ======================================================== */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Slot Map Visualization Grid */
+.slots-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.parking-slot-card {
+    aspect-ratio: 1 / 1.1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid #1e293b;
+    position: relative;
+    overflow: hidden;
+    background: rgba(30, 41, 59, 0.2);
+    transition: var(--transition);
+}
+
+/* Slot Statuses */
+.parking-slot-card.vacant {
+    border-color: rgba(16, 185, 129, 0.2);
+    background: rgba(16, 185, 129, 0.03);
+}
+.parking-slot-card.occupied {
+    border-color: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.03);
+}
+.parking-slot-card.reserved {
+    border-color: rgba(245, 158, 11, 0.2);
+    background: rgba(245, 158, 11, 0.03);
+}
+
+.slot-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+}
+
+.slot-led {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.vacant .slot-led {
+    background-color: var(--vacant);
+    box-shadow: 0 0 10px var(--vacant), 0 0 20px var(--vacant);
+    animation: ledPulseGreen 2s infinite;
+}
+
+.occupied .slot-led {
+    background-color: var(--occupied);
+    box-shadow: 0 0 10px var(--occupied), 0 0 20px var(--occupied);
+    animation: ledPulseRed 1.5s infinite;
+}
+
+.reserved .slot-led {
+    background-color: var(--reserved);
+    box-shadow: 0 0 10px var(--reserved), 0 0 20px var(--reserved);
+    animation: ledPulseAmber 1.8s infinite;
+}
+
+.slot-type-badge {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-muted);
+}
+
+.slot-sensor-val {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* Scalability Controller panel */
+.scale-control-panel {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.scale-input {
+    background: #0f172a;
+    border: 1px solid var(--border-glass);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.65rem;
+    width: 100px;
+    text-align: center;
+    font-family: var(--font-heading);
+    font-weight: bold;
+}
+
+/* ======================================================== */
+/* 3. Android Mobile Application Simulator                  */
+/* ======================================================== */
+
+.mobile-frame-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+
+/* Simulated Phone Body */
+.phone-body {
+    width: 375px;
+    height: 760px;
+    background: #0b0f19;
+    border: 12px solid #202b40;
+    border-radius: 40px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 0 2px rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Phone Speaker & Camera Notch */
+.phone-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 20px;
+    background: #202b40;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    z-index: 10;
+}
+
+.phone-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 1.5rem; /* account for notch */
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.phone-header {
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.phone-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.phone-footer-nav {
+    height: 60px;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+}
+
+.phone-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.phone-nav-btn.active, .phone-nav-btn:hover {
+    color: var(--primary);
+}
+
+.phone-nav-btn i {
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.phone-screen-content {
+    padding: 1rem;
+    flex: 1;
+}
+
+/* Real-time Pathfinder SVG Canvas */
+.svg-nav-canvas {
+    width: 100%;
+    height: 220px;
+    background: #0f172a;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    margin-top: 1rem;
+    display: block;
+}
+
+/* Path SVG Elements */
+.road-path {
+    stroke: #1e293b;
+    stroke-width: 16;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+}
+
+.nav-guideline {
+    stroke: var(--secondary);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 8, 6;
+    animation: dashPath 25s linear infinite;
+}
+
+.glow-point {
+    fill: var(--secondary);
+    filter: drop-shadow(0 0 5px var(--secondary));
+}
+
+/* Reservation QR Display */
+.qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin: 1.5rem auto;
+    width: 200px;
+    height: 200px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+.qr-code-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.app-slot-btn {
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid #1e293b;
+    font-size: 0.85rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.app-slot-btn.vacant {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--vacant);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.app-slot-btn.vacant:hover {
+    background: rgba(16, 185, 129, 0.25);
+}
+
+.app-slot-btn.occupied {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--occupied);
+    border-color: rgba(239, 68, 68, 0.3);
+    cursor: not-allowed;
+}
+
+.app-slot-btn.reserved {
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--reserved);
+    border-color: rgba(245, 158, 11, 0.3);
+    cursor: not-allowed;
+}
+
+.app-slot-btn.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+}
+
+/* ======================================================== */
+/* 4. IoT Workbench & Hardware Simulator                    */
+/* ======================================================== */
+
+.hardware-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+@media (max-width: 900px) {
+    .hardware-panel {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ESP32 Chip Graphic */
+.esp32-board {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 3px solid #334155;
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.05);
+}
+
+.esp32-pins {
+    position: absolute;
+    left: -8px;
+    top: 10%;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.esp32-pin {
+    width: 8px;
+    height: 4px;
+    background: #94a3b8;
+    border-radius: 2px;
+}
+
+.esp32-pins-right {
+    right: -8px;
+    left: auto;
+}
+
+/* 16x2 Character LCD Screen Component */
+.lcd-display {
+    background: #111827;
+    border: 4px solid #475569;
+    border-radius: 6px;
+    padding: 0.75rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    color: #38bdf8;
+    box-shadow: inset 0 0 15px rgba(56, 189, 248, 0.3);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.lcd-line {
+    height: 1.2rem;
+    white-space: pre;
+    font-size: 0.95rem;
+}
+
+/* Virtual Gate Component */
+.gate-visual-wrapper {
+    height: 180px;
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.gate-post {
+    width: 24px;
+    height: 80px;
+    background: #475569;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    position: relative;
+}
+
+.gate-servo-axis {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #94a3b8;
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    z-index: 5;
+}
+
+.gate-barrier-arm {
+    position: absolute;
+    height: 8px;
+    width: 120px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #000 10px,
+        #000 20px
+    );
+    top: 13px;
+    left: 12px;
+    transform-origin: left center;
+    transform: rotate(0deg);
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    z-index: 4;
+}
+
+/* Open gate state */
+.gate-visual-wrapper.open .gate-barrier-arm {
+    transform: rotate(-90deg);
+}
+
+.gate-light-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.gate-visual-wrapper.open .gate-light-indicator {
+    background: var(--vacant);
+    box-shadow: 0 0 10px var(--vacant);
+}
+
+.gate-visual-wrapper:not(.open) .gate-light-indicator {
+    background: var(--occupied);
+    box-shadow: 0 0 10px var(--occupied);
+}
+
+/* Simulated Sensors Grid in Hardware Panel */
+.sim-sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1rem;
+}
+
+.sensor-node-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.sensor-node-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.sensor-icon {
+    font-size: 1.5rem;
+    color: var(--text-muted);
+}
+
+.sensor-node-card.active .sensor-icon {
+    color: var(--primary);
+}
+
+.sensor-toggle-switch {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    padding: 0.25rem;
+    font-size: 0.7rem;
+    text-align: center;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.sensor-node-card.occupied .sensor-toggle-switch {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--occupied);
+}
+
+.sensor-node-card.vacant .sensor-toggle-switch {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--vacant);
+}
+
+/* Keyframe Animations */
+@keyframes ledPulseGreen {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--vacant), 0 0 12px var(--vacant);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: 0 0 1px var(--vacant), 0 0 3px var(--vacant);
+        opacity: 0.6;
+    }
+}
+
+@keyframes ledPulseRed {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--occupied), 0 0 12px var(--occupied);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: 0 0 1px var(--occupied), 0 0 3px var(--occupied);
+        opacity: 0.6;
+    }
+}
+
+@keyframes ledPulseAmber {
+    0%, 100% {
+        box-shadow: 0 0 4px var(--reserved), 0 0 12px var(--reserved);
+        opacity: 1;
+    }
+    50% {
+        box-shadow: 0 0 1px var(--reserved), 0 0 3px var(--reserved);
+        opacity: 0.6;
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0.8; }
+}
+
+@keyframes dashPath {
+    to {
+        stroke-dashoffset: -1000;
+    }
+}
+
+/* Toast Message Notifications styling */
+.toast-msg {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--border-glass);
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+.toast-msg.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.toast-msg.success i {
+    color: var(--vacant);
+}
+
+.toast-msg.error i {
+    color: var(--occupied);
+}
+
+.toast-msg.info i {
+    color: var(--secondary);
+}
+
+/* History logs list view */
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.history-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.history-plate {
+    font-family: var(--font-heading);
+    font-weight: bold;
+    background: rgba(255,255,255,0.05);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.history-time {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.history-amount {
+    font-weight: 700;
+    color: var(--secondary);
+}
